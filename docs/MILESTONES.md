@@ -43,7 +43,7 @@
 | 离线 | CDP Network offline + reload | Service Worker 打开成功 |
 | 视口 | 390 / 360 / 280 | `scrollWidth - innerWidth = 0` |
 | 手表 | 280×280 `?watch=1` | 4 选项、确认、对错反馈、总高 281px |
-| Android | `./gradlew assembleDebug` | BUILD SUCCESSFUL，32 tasks executed |
+| Android | `./gradlew assembleDebug` | BUILD SUCCESSFUL（85 tasks，21 executed / 64 up-to-date） |
 | APK | `aapt dump badging` | versionName 1.0、minSdk 23、targetSdk 35、包名正确 |
 | 传感器 | 表格/模拟按钮 | 代码守卫存在；真实硬件未验证 |
 | 文档 | PDF / DOCX | PDF 7 页，封面 + 速览 + 正文；DOCX 4 表 / 19 标题 |
