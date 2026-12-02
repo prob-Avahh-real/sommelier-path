@@ -1,0 +1,9 @@
+{
+  "appId": "com.avahh.sommelierpath",
+  "appName": "酒途",
+  "webDir": "www",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "StatusBar": { "style": "DARK", "backgroundColor": "#1C0911" }
+  }
+}

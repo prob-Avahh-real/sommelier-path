@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>酒途 · 交付说明 v1.0</title>
+<style>
+:root {
+  --wine: #7A2340; --wine-dark: #2A0D19; --wine-deep: #1C0911;
+  --paper: #FBF6EB; --paper-2: #F3E8D5; --ink: #2A1D18; --muted: #7C6A60;
+  --gold: #BF9C57; --gold-2: #E5D2A3; --line: #D9C9B3; --seal: #9C2F2A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.75;
+  background: #fff;
+}
+@page { size: A4; margin: 16mm 15mm 15mm; }
+h1, h2, h3 { font-family: "Songti SC", "STSong", "Noto Serif SC", serif; }
+a { color: var(--wine); text-decoration: none; }
+strong { font-weight: 600; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 8pt; padding-left: 17px; }
+li { margin: 2px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 14px 0; }
+
+.cover {
+  min-height: 238mm;
+  padding: 17mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--paper);
+  background:
+    radial-gradient(120% 80% at 15% 0%, #4A152A 0%, transparent 62%),
+    radial-gradient(100% 70% at 100% 100%, #33101F 0%, transparent 60%),
+    var(--wine-deep);
+  page-break-after: always;
+  position: relative;
+  overflow: hidden;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 7mm;
+  border: 1px solid rgba(229, 210, 163, .32);
+  pointer-events: none;
+}
+.cover-top { display: flex; justify-content: space-between; letter-spacing: .2em; font-size: 8pt; color: var(--gold); }
+.cover-main { padding: 2mm 0 0 2mm; }
+.cover-seal {
+  width: 21mm; height: 21mm; border: 1.5px solid rgba(229,210,163,.6); border-radius: 50%;
+  display: grid; place-items: center; font-family: "Songti SC", serif; font-size: 30pt;
+  color: var(--gold-2); margin-bottom: 12mm; position: relative;
+}
+.cover-seal::after { content: ""; position: absolute; inset: 2mm; border: 1px solid rgba(229,210,163,.35); border-radius: 50%; }
+.cover h1 {
+  margin: 0 0 4mm;
+  font-size: 46pt;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--paper);
+}
+.cover h1 em {
+  display: block;
+  margin-top: 3mm;
+  color: var(--gold-2);
+  font-style: normal;
+  font-size: 29pt;
+  letter-spacing: .04em;
+}
+.cover .subtitle { font-family: "Songti SC", serif; font-size: 17pt; color: rgba(246,239,226,.82); margin-bottom: 8mm; }
+.cover .tagline { max-width: 135mm; color: rgba(246,239,226,.62); font-size: 10.5pt; line-height: 1.9; }
+.cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+.cover-meta { font-size: 8.5pt; line-height: 2; color: rgba(246,239,226,.66); letter-spacing: .04em; }
+.cover-label {
+  width: 58mm; padding: 5mm; border: 1px solid rgba(229,210,163,.45);
+  background: var(--paper); color: var(--wine); text-align: center;
+  box-shadow: inset 0 0 0 1.5mm rgba(191,156,87,.14);
+}
+.cover-label .brand { font-size: 6.5pt; letter-spacing: .18em; color: var(--gold); }
+.cover-label .glyph { font-family: "Songti SC", serif; font-size: 32pt; color: var(--seal); margin: 2mm 0; }
+.cover-label .small { font-family: "Songti SC", serif; font-size: 8.5pt; letter-spacing: .15em; color: var(--muted); }
+
+.summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 5mm 0 8mm; }
+.summary-card { border-top: 2px solid var(--gold); background: var(--paper); padding: 3.5mm 3mm; page-break-inside: avoid; }
+.summary-card strong { display: block; font-family: Georgia, serif; font-size: 19pt; color: var(--wine); line-height: 1.2; }
+.summary-card span { display: block; margin-top: 1mm; font-size: 8pt; color: var(--muted); letter-spacing: .06em; }
+
+.toc-title { font-family: "Songti SC", serif; font-size: 19pt; font-weight: 600; color: var(--wine); border-bottom: 1px solid var(--line); padding-bottom: 2mm; margin: 0 0 5mm; }
+.toc-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 12mm; }
+.toc-list li { break-inside: avoid; margin: 0 0 3mm; }
+.toc-list a { display: flex; align-items: baseline; gap: 2mm; font-size: 10pt; color: var(--ink); }
+.toc-list a span { white-space: nowrap; }
+.toc-list a i { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-2px); }
+.verdict { margin-top: 10mm; padding: 4.5mm 5mm; border: 1px solid var(--line); border-top: 3px solid var(--wine); background: var(--paper); page-break-inside: avoid; }
+.verdict-head { font-family: "Songti SC", serif; font-size: 12pt; font-weight: 600; color: var(--wine); margin-bottom: 2mm; }
+.verdict p { margin: 0; font-size: 9.5pt; line-height: 1.8; }
+.verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 3mm; }
+.verdict-grid div { padding-left: 3mm; border-left: 2px solid var(--gold); }
+.verdict-grid strong { display: block; font-size: 8pt; letter-spacing: .1em; color: var(--muted); font-weight: 500; }
+.verdict-grid span { display: block; margin-top: 1mm; font-size: 9pt; line-height: 1.65; color: var(--ink); }
+.read-guide { display: flex; gap: 6mm; margin-top: 6mm; padding-top: 4mm; border-top: 1px solid var(--line); }
+.read-guide span { flex: 0 0 18mm; font-family: "Songti SC", serif; font-size: 10pt; color: var(--gold); }
+.read-guide p { margin: 0; font-size: 9pt; line-height: 1.75; color: var(--muted); }
+.page-break { page-break-after: always; }
+
+.doc { padding-top: 1mm; }
+.doc h2 {
+  font-size: 16pt; font-weight: 600; color: var(--wine); margin: 9mm 0 4mm;
+  padding-bottom: 2mm; border-bottom: 1px solid var(--line);
+  page-break-after: avoid; break-after: avoid;
+}
+.doc h2:first-child { margin-top: 0; }
+.doc h3 { font-size: 12pt; font-weight: 600; color: var(--wine-dark); margin: 6mm 0 2.5mm; page-break-after: avoid; }
+.doc p { margin-bottom: 2.5mm; }
+.doc table { width: 100%; border-collapse: collapse; margin: 3mm 0 5mm; font-size: 9.2pt; page-break-inside: avoid; }
+.doc th, .doc td { border: 1px solid var(--line); padding: 2.2mm 2.5mm; vertical-align: top; line-height: 1.6; }
+.doc th { background: var(--paper-2); color: var(--wine-dark); font-weight: 600; text-align: left; }
+.doc tr:nth-child(even) td { background: #FDFAF3; }
+.doc blockquote { margin: 4mm 0; padding: 3mm 4mm; border-left: 3px solid var(--gold); background: var(--paper); color: var(--muted); }
+.doc pre { margin: 3mm 0 5mm; padding: 3.5mm 4mm; background: var(--paper); border-left: 3px solid var(--wine); font-family: Menlo, Consolas, monospace; font-size: 8.3pt; line-height: 1.65; white-space: pre-wrap; page-break-inside: avoid; }
+.doc code { font-family: Menlo, Consolas, monospace; font-size: 8.8pt; background: var(--paper-2); padding: 0 1mm; }
+.doc ul, .doc ol { margin: 2mm 0 4mm; padding-left: 5mm; }
+.doc li { margin: 1mm 0; }
+.doc li::marker { color: var(--gold); }
+.doc strong { color: var(--wine-dark); }
+.doc hr { margin: 6mm 0; }
+</style></head>
+<body>
+<section class="cover">
+  <div class="cover-top"><span>SOMMELIER PATH</span><span>DELIVERY NOTE · 2026</span></div>
+  <div class="cover-main">
+    <div class="cover-seal">侍</div>
+    <h1>酒途<em>红酒师自我养成计划</em></h1>
+    <div class="subtitle">交付说明 · v1.0</div>
+    <p class="tagline">一个离线优先的侍酒师成长系统：把每日品鉴、间隔复习、盲品推理、技能成长合成一套可积累的手感。</p>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-meta">Android APK · PWA · 手表模式<br>2026-12-02 · 19 / 19 tests<br>数据只存本机 · 可导出备份</div>
+    <div class="cover-label"><div class="brand">EST. 2026</div><div class="glyph">侍</div><div class="small">SOMMELIER</div></div>
+  </div>
+</section>
+
+<section class="page-break">
+  <h2 class="toc-title">交付速览</h2>
+  <div class="summary-grid">
+    <div class="summary-card"><strong>65</strong><span>知识卡</span></div>
+    <div class="summary-card"><strong>16</strong><span>盲品题</span></div>
+    <div class="summary-card"><strong>18</strong><span>技能节点</span></div>
+    <div class="summary-card"><strong>4.3 MB</strong><span>Android APK</span></div>
+  </div>
+  <h2 class="toc-title" style="margin-top:8mm">目录</h2>
+  <div class="toc"><ol class="toc-list"><li><a href="#_2"><span>一、交付一览</span><i></i></a></li><li><a href="#_3"><span>二、核心循环</span><i></i></a></li><li><a href="#_4"><span>三、成长规则</span><i></i></a></li><li><a href="#_5"><span>四、架构</span><i></i></a></li><li><a href="#_6"><span>五、验证记录（实测）</span><i></i></a></li><li><a href="#_9"><span>六、运行与构建</span><i></i></a></li><li><a href="#30"><span>七、建议的 30 天养成路线</span><i></i></a></li><li><a href="#_10"><span>八、已知边界</span><i></i></a></li><li><a href="#_11"><span>九、文件清单</span><i></i></a></li></ol></div>
+  <div class="verdict">
+    <div class="verdict-head">验收结论</div>
+    <p>M0–M3 已完成；手机端闭环、离线 PWA、手表模式与 APK 打包均有实测证据。唯一未完成项是真实指环/手杖硬件验证，已在 README 与本文中显式标注。</p>
+    <div class="verdict-grid">
+      <div><strong>已验收</strong><span>19 / 19 tests · 5 条浏览器流程 · 3 个视口 · APK 打包</span></div>
+      <div><strong>唯一缺口</strong><span>指环 / 手杖真机传感器</span></div>
+    </div>
+  </div>
+  <div class="read-guide"><span>怎么读</span><p>先看「交付一览」与「验证记录」，再看「核心循环」与「成长规则」；想扩展功能，直接看「架构」与「文件清单」。</p></div>
+</section>
+
+<section class="doc">
+
+
+
+<h2 id="_2">一、交付一览</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Android APK</td>
+<td><code>android/app/build/outputs/apk/debug/app-debug.apk</code>（4.3 MB）</td>
+</tr>
+<tr>
+<td>应用包名</td>
+<td><code>com.avahh.sommelierpath</code></td>
+</tr>
+<tr>
+<td>版本 / SDK</td>
+<td>versionName 1.0 · minSdk 23 · compileSdk / targetSdk 35</td>
+</tr>
+<tr>
+<td>PWA</td>
+<td>可安装、可离线打开；Service Worker 缓存 <code>v1.0.0</code></td>
+</tr>
+<tr>
+<td>手表模式</td>
+<td>280×280 可完成盲品题；支持指环/手杖传感器（真机未验证）</td>
+</tr>
+<tr>
+<td>自动化测试</td>
+<td>19 / 19 通过（Node 22，<code>node:test</code>）</td>
+</tr>
+<tr>
+<td>内容规模</td>
+<td>65 张知识卡 · 16 道盲品题 · 18 个技能节点 · 14 个成就 · 6 个等级称号</td>
+</tr>
+<tr>
+<td>数据</td>
+<td>只存本机 localStorage；支持 JSON 导出 / 导入 / 剪贴板备份</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">二、核心循环</h2>
+<pre><code>打开 → 今日修行（3 个任务）→ 复习卡片 / 盲品 / 记一杯
+     → 获得经验与六维属性 → 升级得技能点 → 解锁技能
+     → 明日任务按到期卡片与弱项重新生成
+</code></pre>
+<ul>
+<li><strong>今日</strong>：个人酒标、连续天数、到期卡片、盲品正确率、笔记数、每日任务与「今日一句」。</li>
+<li><strong>训练</strong>：知识卡间隔复习、5 题盲品、六维掌握度、可筛选知识库；解锁「酒标解码」后出现酒标速查。</li>
+<li><strong>笔记</strong>：按外观—香气—口感—结论的记录习惯，表单包含香气词表、结构滑杆、评分、配餐与手记。</li>
+<li><strong>成长</strong>：六阶称号、技能树、成就；升级 +1 技能点，成就有额外技能点奖励。</li>
+<li><strong>数据</strong>：累计复习/笔记/盲品正确率/连续天数、14 天经验图、导出/复制/导入/清空、手表模式与传感器入口。</li>
+</ul>
+<h2 id="_4">三、成长规则</h2>
+<h3 id="1">1. 等级与称号</h3>
+<ul>
+<li>总经验曲线：<code>80 × (等级 - 1)^1.6</code>（累计）。</li>
+<li>属性经验曲线：<code>45 × (属性等级 - 1)^1.5</code>。</li>
+<li>六维属性：品种、产区、品鉴、侍酒、理论、盲品。</li>
+<li>称号：闻香学徒 → 识标行者 → 风土旅人 → 盲品术士 → 侍酒大师 → 酒评宗师（Lv.1/3/6/10/15/20）。</li>
+</ul>
+<h3 id="2">2. 间隔复习</h3>
+<ul>
+<li>评分四档：忘记（0）、困难（3）、记得（4）、简单（5）。</li>
+<li>首次复习间隔 1 天；第二次 3 天；之后按 <code>间隔 × 难度系数</code> 拉长；忘记则回到 1 天并降低难度系数。</li>
+<li>队列优先到期卡片，再补新卡；无到期卡时进入自由复习。</li>
+<li>每张卡按所属属性给经验，例如品种卡加「品种」，产区卡加「产区」。</li>
+</ul>
+<h3 id="3">3. 每日任务</h3>
+<ul>
+<li>固定「复习 N 张 + 盲品 N 题」，第三个任务在「记一篇 / 学新卡 / 盲品答对」中轮换。</li>
+<li>目标随等级温和增长（如复习 8 → 10 → 12 张）。</li>
+<li>进度由当日计数器派生；完成后手动「领取」，经验与属性只发一次。</li>
+<li>解锁「结论表达」后每日任务 +1 格。</li>
+</ul>
+<h3 id="4-18">4. 技能树（18 节点）</h3>
+<p>六条分支，每条 3 个节点，消耗 1–3 点：</p>
+<table>
+<thead>
+<tr>
+<th>分支</th>
+<th>代表效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>品鉴</td>
+<td>笔记经验 +15%、品鉴属性 +20%、额外任务格</td>
+</tr>
+<tr>
+<td>品种</td>
+<td>复习经验 +10%、品种属性 +25%、盲品经验 +10%</td>
+</tr>
+<tr>
+<td>产区</td>
+<td>产区卡 +20%、解锁酒标速查、盲品产区题 +15%</td>
+</tr>
+<tr>
+<td>侍酒</td>
+<td>侍酒卡 +20%、侍酒属性 +25%、笔记经验 +10%</td>
+</tr>
+<tr>
+<td>理论</td>
+<td>理论卡 +20%、理论属性 +25%、盲品答错补偿 +2</td>
+</tr>
+<tr>
+<td>盲品</td>
+<td>盲品经验 +10%、多看一条线索、盲品经验 +20% 与称号</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-14">5. 成就（14 个）</h3>
+<p>第一篇笔记、第一道盲品、连续 7/30 天、5/10 级、50 张卡、10 篇笔记、答对 20 题、连续答对 5 题、20 种香气、6 个技能、满分一轮、六维全 3 级。奖励 5–120 经验，部分奖励技能点。</p>
+<h2 id="_5">四、架构</h2>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>层</th>
+<th>职责</th>
+<th>副作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>js/data.js</code></td>
+<td>内容</td>
+<td>知识卡、盲品题、技能树、成就、任务模板、配置</td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>js/engine.js</code></td>
+<td>纯逻辑</td>
+<td>等级、SRS、任务、盲品、笔记、成就、状态迁移</td>
+<td>不碰 DOM / 存储 / 真实时钟 / 随机</td>
+</tr>
+<tr>
+<td><code>js/store.js</code></td>
+<td>持久化</td>
+<td>localStorage 适配 + 内存回退</td>
+<td>仅存储</td>
+</tr>
+<tr>
+<td><code>js/ui.js</code></td>
+<td>渲染</td>
+<td>视图 HTML、图表、格式化</td>
+<td>无业务规则</td>
+</tr>
+<tr>
+<td><code>js/main.js</code></td>
+<td>组装</td>
+<td>路由、表单、导入导出、传感器、真实时钟</td>
+<td>接线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键决策</strong></p>
+<ol>
+<li>时间只以日期字符串比较，跨时区/DST 不产生小时级漂移。</li>
+<li>任务进度由计数器派生，避免双写不一致。</li>
+<li>成就条件通用求值：新增成就只加数据行。</li>
+<li>技能效果声明式：经验倍率、线索数、任务槽由引擎统一应用。</li>
+<li>导入必须验证 app 标记与版本；坏档不覆盖现有存档。</li>
+</ol>
+<p><strong>新增内容</strong></p>
+<ul>
+<li>新卡：<code>CARDS</code> 加一条 <code>{id, cat, front, back, tip}</code>。</li>
+<li>新盲品：<code>WINES</code> 加一条，<code>answer</code> 必须在 <code>options</code> 内。</li>
+<li>新技能：在对应分支加节点，复用既有 <code>effect.type</code>。</li>
+<li>新成就：加 <code>cond</code>（stat / level / bestStreak / distinctAromas / skills / allAttrs）。</li>
+<li>新任务类型：加模板 + 在 <code>generateQuests</code> 轮换表登记。</li>
+<li>新输入设备：<code>main.js</code> 注册传感器 → 调 <code>watchMove()</code> / <code>watchConfirm()</code>。</li>
+</ul>
+<h2 id="_6">五、验证记录（实测）</h2>
+<h3 id="_7">自动化</h3>
+<pre><code>npm test            → 19 / 19 pass
+npm run build       → www/ 14 files, 14 cached, 3 icons
+npx cap sync android
+./gradlew assembleDebug → BUILD SUCCESSFUL
+</code></pre>
+<h3 id="390844">真实浏览器（390×844）</h3>
+<ul>
+<li>建档：名字「阿岚」、方向「盲品」，生成 3 个任务，获得 1 技能点。</li>
+<li>复习两轮共 8 张卡；复习任务达成并领取。</li>
+<li>盲品 5 题全对（100%），解锁「第一眼 / 连中五元 / 满分一轮」。</li>
+<li>记录 1 篇 Barolo 笔记（香气、结构、评分、配餐、手记），获得 38 + 10 经验。</li>
+<li>领取 3 个任务；解锁「盲品四步」，技能点正确扣减。</li>
+<li>刷新后名字、等级、经验、笔记、技能全部保留。</li>
+<li>「复制存档 / 粘贴导入」路径恢复成功；导入后回到今日。</li>
+<li>断网刷新仍可打开（Service Worker 控制页，缓存命中）。</li>
+<li><code>?watch=1</code> 在 280×280 下可选题、确认、显示对错与答案。</li>
+</ul>
+<h3 id="_8">布局</h3>
+<ul>
+<li>390、360、280 宽度下 <code>scrollWidth - innerWidth = 0</code>。</li>
+<li>280 宽度隐藏底部导航文字、保留字符图标。</li>
+<li>手表页在 280×280 下总高 281px，无横向溢出。</li>
+</ul>
+<h3 id="apk">APK</h3>
+<ul>
+<li>大小 4.3 MB；包名 <code>com.avahh.sommelierpath</code>；versionName 1.0。</li>
+<li><code>assets/public/</code> 含入口、样式、全部 JS、图标；<code>sw.js</code> 内含 <code>sommelier-path-v1.0.0</code> 标记。</li>
+<li>未连接 Android 设备，未做真机安装冒烟；APK 可安装性以 Gradle 打包与 badging 为准。</li>
+</ul>
+<h2 id="_9">六、运行与构建</h2>
+<pre><code class="language-bash">npm install
+npm test
+npm run build
+npm run serve              # http://127.0.0.1:4173
+
+# Android
+npx cap sync android
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+cd android &amp;&amp; ./gradlew assembleDebug
+</code></pre>
+<p>产物：<code>android/app/build/outputs/apk/debug/app-debug.apk</code>。</p>
+<h2 id="30">七、建议的 30 天养成路线</h2>
+<table>
+<thead>
+<tr>
+<th>周</th>
+<th>重点</th>
+<th>每日安排</th>
+<th>优先技能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 周</td>
+<td>感官校准</td>
+<td>8 张卡 + 3 题盲品 + 1 篇短笔记</td>
+<td>品鉴-1、盲品-1</td>
+</tr>
+<tr>
+<td>第 2 周</td>
+<td>品种指纹</td>
+<td>10 张卡 + 5 题盲品 + 2 篇笔记</td>
+<td>品种-1、品种-2</td>
+</tr>
+<tr>
+<td>第 3 周</td>
+<td>风土地图</td>
+<td>12 张卡（偏产区）+ 5 题盲品</td>
+<td>产区-1、产区-2</td>
+</tr>
+<tr>
+<td>第 4 周</td>
+<td>侍酒与复盘</td>
+<td>10 张卡 + 5 题 + 配餐/温度记录</td>
+<td>侍酒-2、盲品-2</td>
+</tr>
+</tbody>
+</table>
+<p>不追求连续打卡的完美；断一天只重置连续天数，不清空任何已获得的经验与技能。</p>
+<h2 id="_10">八、已知边界</h2>
+<ul>
+<li>指环/手杖只做了浏览器传感器适配与桌面模拟按钮，<strong>未在真实硬件上验证</strong>。</li>
+<li>数据只在本机；换机需导出/导入 JSON。Android WebView 内下载可能受限制，已提供「复制存档」兜底。</li>
+<li>无账号、无云同步、无社交与酒款数据库；这是个人训练工具，不是电商或社区。</li>
+<li>内容用于学习与个人记录，不替代 WSET/MW 等认证课程；法规与产区细节以官方资料为准。</li>
+<li>APK 为 debug 签名；正式分发需配置 release keystore。</li>
+</ul>
+<h2 id="_11">九、文件清单</h2>
+<pre><code>sommelier-path/
+├── index.html
+├── styles.css
+├── manifest.webmanifest
+├── sw.js
+├── js/{data,engine,store,ui,main}.js
+├── icons/                   # PWA 图标与 favicon
+├── test/                    # 19 个纯逻辑用例
+├── scripts/                 # 构建、预览、图标、Android 资源
+├── android/                 # Capacitor 工程（APK 产物在 build/outputs）
+├── docs/                    # 架构、里程碑、交付说明
+├── README.md
+└── package.json
+</code></pre>
+<hr/>
+<p><strong>验收结论</strong>：M0–M3 完成；手机、手表、离线、导入导出与 APK 均有实测证据。唯一未完成项是真实指环/手杖硬件验证，已在 README 与交付说明中显式标注。</p>
+</section>
+</body></html>
